@@ -1,0 +1,7 @@
+# ignore some stuff
+
+
+*.DS_Store
+*.idea
+/src/__pycache__/
+*.ipynb_checkpoints/
