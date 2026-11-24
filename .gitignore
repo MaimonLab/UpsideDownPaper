@@ -3,5 +3,8 @@
 
 *.DS_Store
 *.idea
-/src/__pycache__/
+*/__pycache__/
 *.ipynb_checkpoints/
+config.yaml
+*Supplementary Videos.ipynb
+*/scratch/

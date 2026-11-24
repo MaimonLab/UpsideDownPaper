@@ -1326,6 +1326,8 @@ def plot_summary_turning_during(
 
         plt.ylim([-200, 200])
         plt.xlim([-0.25, 1.25])
+        # plt.axhline(y=0,ls=':',color='k',lw=0.5)
+
 
     g.map_dataframe(plot)
     ph.despine_axes(

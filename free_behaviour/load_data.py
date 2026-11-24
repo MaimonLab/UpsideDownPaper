@@ -9,6 +9,7 @@ import sys
 from tqdm import tqdm
 import os
 import itertools
+from pathlib import Path
 
 import functions as fc
 import process_data
@@ -31,6 +32,7 @@ class Flies(object):
         if exp_kwargs is None:
             exp_kwargs = {}
         self.exp_dict = {}
+
         exp_dirs = [
             glob.glob(self.parent_dir + os.sep + rec + os.sep) for rec in self.recs
         ]
@@ -80,7 +82,7 @@ class Experiment(object):
         export_h5=False,
         load_h5=False,
     ):
-        print(f"loading {parent_dir}")
+        print(f"loading {Path(*Path(parent_dir).parts[-2:])}")
         self.parent_dir = parent_dir
         self.n_chambers = n_chambers
         self.chamber_size_mm = chamber_size_mm
@@ -214,37 +216,48 @@ class Experiment(object):
 
         df = df.rename({"id": "fly_id"}, axis=1)
 
-        # trk_dict = io.loadmat(self.paths["trk"])
-        trk_dict = mat73.loadmat(self.paths["trk"])
+        # load APT tracked points and filter warning
+        import logging
+        logger = logging.getLogger()
+        old_level = logger.level
+        logger.setLevel(logging.ERROR)
+        try:
+            trk_dict = mat73.loadmat(self.paths["trk"])
+        finally:
+            logger.setLevel(old_level)
 
-        # TODO REMOVE, added bc one rec (2024_05_19/experiment_02), APT was missing 2 pts for last fly
-        # here I append zeros, but technically not sure which 2 pts are missing!
-        n_timepoints = [
-            np.shape(trk_dict["pTrk"][i])[-1] for i in range(len(trk_dict["pTrk"]))
-        ]
-        for i, n in enumerate(n_timepoints):
-            if n < n_timepoints[0]:
-                trk_dict["pTrk"][i] = np.append(
-                    trk_dict["pTrk"][i],
-                    np.zeros(
-                        [
-                            np.shape(trk_dict["pTrk"][i])[0],
-                            np.shape(trk_dict["pTrk"][i])[1],
-                            n_timepoints[0] - n,
-                        ]
-                    ),
-                    axis=-1,
-                )
-                trk_dict["pTrkConf"][i] = np.append(
-                    trk_dict["pTrkConf"][i],
-                    np.zeros(
-                        [
-                            np.shape(trk_dict["pTrkConf"][i])[0],
-                            n_timepoints[0] - n,
-                        ]
-                    ),
-                    axis=-1,
-                )
+
+
+        # # TODO REMOVE, added bc one rec (2024_05_19/experiment_02), APT was missing 2 pts for last fly
+        # # here I append zeros, but technically not sure which 2 pts are missing!
+        # n_timepoints = [
+        #     np.shape(trk_dict["pTrk"][i])[-1] for i in range(len(trk_dict["pTrk"]))
+        # ]
+        # for i, n in enumerate(n_timepoints):
+        #     if n < n_timepoints[0]:
+        #         trk_dict["pTrk"][i] = np.append(
+        #             trk_dict["pTrk"][i],
+        #             np.zeros(
+        #                 [
+        #                     np.shape(trk_dict["pTrk"][i])[0],
+        #                     np.shape(trk_dict["pTrk"][i])[1],
+        #                     n_timepoints[0] - n,
+        #                 ]
+        #             ),
+        #             axis=-1,
+        #         )
+        #         trk_dict["pTrkConf"][i] = np.append(
+        #             trk_dict["pTrkConf"][i],
+        #             np.zeros(
+        #                 [
+        #                     np.shape(trk_dict["pTrkConf"][i])[0],
+        #                     n_timepoints[0] - n,
+        #                 ]
+        #             ),
+        #             axis=-1,
+        #         )
+        #
+
 
         pTrk = np.array(trk_dict["pTrk"])
         pTrkConf = np.array(trk_dict["pTrkConf"])
@@ -354,3 +367,21 @@ class Experiment(object):
         Maybe this function can recreate Experiment object just with hd5 and json?
         """
         pass
+
+
+
+
+import logging
+
+class Math37WarningFilter(logging.Filter):
+    def filter(self, record):
+        return not (
+                record.name == "root"
+                and "Can only load MATLAB .mat file" in record.getMessage()
+        )
+
+# Apply the filter to all existing root logging handlers
+root_logger = logging.getLogger()
+
+for handler in root_logger.handlers:
+    handler.addFilter(Math37WarningFilter())

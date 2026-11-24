@@ -10,13 +10,15 @@ def process_data(exp):
         data["trial_id"] = fc.number_islands(data["led"])
         return data
 
-    exp.df = exp.df.groupby(["fly_id"]).apply(get_trial_id).reset_index(drop=True)
+
+    exp.df = exp.df.groupby(["fly_id"]).apply(get_trial_id,include_groups=True).reset_index(drop=True)
 
     def get_theta(data):
         dx = data["pt_0_x"] - data["pt_1_x"]
         dy = data["pt_0_y"] - data["pt_1_y"]
         r, data["theta"] = fc.cart2polar(dx, dy)
         return data
+
 
     exp.df = (
         exp.df.groupby(["fly_id"])
@@ -190,7 +192,7 @@ def get_trials(exp_df):
     exp_df["unique_trial_id"] = exp_df["unique_trial_id"].astype("category")
 
     # add trial_time column to exp_df
-    sampling_period = np.round(np.mean(np.diff(exp_df.query("fly_id==0")["t"])), 5)
+    sampling_period = np.round(np.mean(np.diff(exp_df.query(f"fly_id=={np.unique(exp_df['fly_id'])[0]}")["t"])), 5)
 
     def get_trial_time(data):
         if data["trial_id"].values[0] != 0:

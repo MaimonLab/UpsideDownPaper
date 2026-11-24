@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "upside-down"
+version = "0.1.0"
+description = "Analysis code for uspide down paper"
+requires-python = ">=3.11,<3.12"
+
+dependencies = [
+    "numpy>=2.2,<2.3",
+    "pandas>=2.2,<2.3",
+    "scipy>=1.15,<1.16",
+
+    "h5py>=3.12,<4",
+    "mat73>=0.65",
+    "PyYAML>=6.0",
+    "tifffile>=2024.9",
+
+    "scikit-image>=0.25,<0.26",
+
+    "matplotlib>=3.10,<3.11",
+
+    "pycircstat==0.0.2",
+    "tqdm>=4.67",
+]
+
+[project.optional-dependencies]
+notebooks = [
+    "ipykernel>=6.29",
+    "jupyter",
+]
+
+# For pip-based installations only.
+# If using Conda, install opencv through conda-forge instead.
+imaging = [
+    "opencv-python>=4.10,<5",
+]
+
+dev = [
+    "pytest",
+    "pipreqs",
+]

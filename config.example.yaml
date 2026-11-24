@@ -1,0 +1,7 @@
+paths:
+  BEHAVIOR_DATA_DIR : '/YOUR_PATH/UpsideDownPaper_DATA/free_behavior'
+  IMAGING_DATA_DIR : '/YOUR_PATH/UpsideDownPaper_DATA/imaging'
+  MODULE_DIR : 'YOUR_PATH/UpsideDownPaper/free_behaviour'
+  IHC_DIR : '/YOUR_PATH/UpsideDownPaper_DATA/IHC/'
+  PFL3_COUNTS_CSV : '/YOUR_PATH/UpsideDownPaper_DATA/IHC/Table_S1.csv'
+  FIGURE_DIR : 'YOUR_PATH/' # optional directory for saving figures
