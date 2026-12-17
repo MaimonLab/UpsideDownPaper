@@ -1,6 +1,6 @@
 ## *The operation of the Drosophila central complex during inverted locomotion*
 
-This repository contains code for producing the analyses and figures in: *The operation of the Drosophila central complex during inverted locomotion*, Peter Mussells Pires, Stephen C. Thornquist, Jazz L. Weisman, L. F. Abbott & Gaby Maimon (2026) \<add link to DOI >
+This repository contains code for producing the analyses and figures in: *The operation of the Drosophila central complex during inverted locomotion*, Peter Mussells Pires, Stephen C. Thornquist, Jazz L. Weisman, L. F. Abbott & Gaby Maimon (2026) 
 
 
 ### Repository structure
