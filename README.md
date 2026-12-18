@@ -19,7 +19,7 @@ This repository contains code for producing the analyses and figures in: *The op
 
 ### Data for running code
 
-The data needed to run the jupyter notebooks are hosted in a Zenodo repository [here](https://doi.org/110.5281/zenodo.21266644). The raw imaging data (`.siff` files) and behavioral videos are not included in the repository, but the plots in the jupyter notebooks can be generated without them (using the processed data).
+The data needed to run the jupyter notebooks are hosted in a Zenodo repository [here](https://doi.org/10.5281/zenodo.21266644). The raw imaging data (`.siff` files) and behavioral videos are not included in the repository, but the plots in the jupyter notebooks can be generated without them (using the processed data).
 
 
 
